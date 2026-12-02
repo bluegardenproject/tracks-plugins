@@ -1,0 +1,17 @@
+protocol: 1.1
+name: datadog
+engines: [claude]
+settings:
+  - { name: env, type: string, default: "" }        # the environment to look at when the task names none, such as prod
+  - { name: window, type: string, default: "1h" }   # the time window when the task names none
+components:
+  - kind: train
+    name: investigate
+    lifecycle: one-shot
+    permissions: read
+    brief: briefs/investigate.md
+    requires_mcp: [datadog]
+    defaults: { engine: claude, model: sonnet }
+    relay:
+      sends: [report, question]
+      reads: true
