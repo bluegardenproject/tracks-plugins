@@ -1,5 +1,5 @@
 protocol: 1.1
-name: datadog
+name: datadog-inspector
 engines: [claude]
 settings:
   - { name: env, type: string, default: "" }        # the environment to look at when the task names none, such as prod
