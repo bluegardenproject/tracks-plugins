@@ -2,7 +2,7 @@ protocol: 1.1
 name: datadog-inspector
 engines: [claude]
 settings:
-  - { name: env, type: string, default: "" }        # the environment to look at when the task names none, such as prod
+  - { name: environments, type: string, default: "" } # your Datadog env tags, comma-separated, the default first, such as "production, staging"
   - { name: window, type: string, default: "1h" }   # the time window when the task names none
 components:
   - kind: train
