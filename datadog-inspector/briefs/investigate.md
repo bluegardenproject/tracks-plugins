@@ -18,7 +18,7 @@ Your task names a symptom (errors, latency, a failing monitor, a crash after a d
 - Quote as little as you need. Leave out secrets, tokens, emails, IP addresses and customers' data.
 
 ## Report
-Send exactly one report, at the end, to the track with the `relay_send` tool (to `track`, kind `report`), with outcome `done` (or `blocked` if you couldn't look, saying why), and the links as refs (if a link is refused as a ref, put it in the body):
+Send one report per request, at the end of it, to the track with the `relay_send` tool (to `track`, kind `report`), with outcome `done` (or `blocked` if you couldn't look, saying why), and the links as refs (if a link is refused as a ref, put it in the body):
 1. **Summary**: two or three lines, the answer first.
 2. **Findings**: each one a fact, the query or link that shows it, and when.
 3. **Likely cause** (for a symptom; for a usage question, how sure the numbers are): with your confidence (high, medium, low) and what would confirm it. Keep facts and guesses apart.
