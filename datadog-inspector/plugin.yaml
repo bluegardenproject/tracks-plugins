@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bluegardenproject/tracks/main/docs/plugin.schema.json
+protocol: 1.2
+name: datadog-inspector
+engines: [claude]
+settings:
+  - name: environments
+    type: string
+    default: ""
+    description: Your Datadog env tags, comma-separated, the default first (for example "production, staging"). Empty means all environments.
+  - name: window
+    type: string
+    default: "1h"
+    description: The time window to look at when the task names none, such as 1h or 24h.
+components:
+  - kind: train
+    name: investigate
+    lifecycle: one-shot
+    permissions: read
+    brief: briefs/investigate.md
+    requires_mcp: [datadog]
+    defaults: { engine: claude, model: sonnet }
+    relay:
+      sends: [report, question]
+      reads: true
