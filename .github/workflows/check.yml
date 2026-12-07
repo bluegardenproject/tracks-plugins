@@ -1,7 +1,11 @@
 name: Check plugins
 
-# Every folder with a plugin.yaml is a plugin: Tracks' own
-# `tracks plugin check` validates it, and it needs a README.md.
+# Every folder with a plugin.yaml is a plugin. Tracks' plugin-check
+# Action checks each one with tracks-plugin-check (the checker
+# `tracks plugin check` runs, from the pinned Tracks release, verified
+# against its SHA256SUMS) and fails a plugin without a README.md.
+# Bump both versions together, to the Tracks release whose rules the
+# plugins should meet.
 on:
   pull_request:
   push:
@@ -22,31 +26,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Install the latest Tracks
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p "$RUNNER_TEMP/tracks" && cd "$RUNNER_TEMP/tracks"
-          gh release download --repo bluegardenproject/tracks --pattern tracks-linux-amd64 --pattern SHA256SUMS
-          grep ' tracks-linux-amd64$' SHA256SUMS | sha256sum --check
-          mv tracks-linux-amd64 tracks && chmod +x tracks
-          echo "$RUNNER_TEMP/tracks" >> "$GITHUB_PATH"
-
-      - name: Check each plugin
-        run: |
-          status=0
-          found=0
-          for manifest in */plugin.yaml; do
-            [ -e "$manifest" ] || continue
-            found=1
-            dir="${manifest%/plugin.yaml}"
-            if ! tracks plugin check "$dir"; then
-              status=1
-            fi
-            if [ ! -s "$dir/README.md" ]; then
-              echo "::error file=$dir/plugin.yaml::$dir has no README.md"
-              status=1
-            fi
-          done
-          [ "$found" = 1 ] || echo "No plugins yet."
-          exit $status
+      # The Action fails a repo without any plugin.yaml; skip until there is one.
+      - name: Check plugins
+        if: hashFiles('**/plugin.yaml') != ''
+        uses: bluegardenproject/tracks/actions/plugin-check@v3.20.0
+        with:
+          version: v3.20.0
